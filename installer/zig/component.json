@@ -1,0 +1,27 @@
+{
+  "name": "zig",
+  "publisher": {"name": "RicherFu", "url": "https://github.com/richerfu"},
+  "bootstrap": false,
+  "version": "0.17.0",
+  "release": "https://github.com/openharmony-zig/zig-patch/releases/tag/0.17.0",
+  "commands": {
+    "zig": "zig"
+  },
+  "assets": {
+    "arm64-v8a": {
+      "url": "https://github.com/openharmony-zig/zig-patch/releases/download/0.17.0/zig-aarch64-linux-ohos-baseline.tar.xz",
+      "sha256": "47e1a1fa43ce1f22990295a01f2bdc9317a8b211f6072c2e5f05734b37ff91a6",
+      "root": "zig-aarch64-linux-ohos-baseline"
+    },
+    "x86_64": {
+      "url": "https://github.com/openharmony-zig/zig-patch/releases/download/0.17.0/zig-x86_64-linux-ohos-baseline.tar.xz",
+      "sha256": "9a68fa078c221f6b52ca9c753ddea9fb43f35e1a110ce2d59e3a2b8a1ef4c57f",
+      "root": "zig-x86_64-linux-ohos-baseline"
+    },
+    "armeabi-v7a": {
+      "url": "https://github.com/openharmony-zig/zig-patch/releases/download/0.17.0/zig-arm-linux-ohoseabi-generic%2Bv7a.tar.xz",
+      "sha256": "2c30cb0c4c9d47bdd33b919c9957502d5a6a69dbdf65e3c2efa6221a4ae4795b",
+      "root": "zig-arm-linux-ohoseabi-generic+v7a"
+    }
+  }
+}

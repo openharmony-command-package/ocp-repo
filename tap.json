@@ -1,0 +1,11 @@
+{
+  "schema_version": 2,
+  "name": "core",
+  "repository": "https://github.com/harmony-contrib/ocp-repo",
+  "publisher": {
+    "name": "RicherFu",
+    "url": "https://github.com/richerfu"
+  },
+  "tools_repository": "https://github.com/harmony-contrib/ocp",
+  "license": "MIT"
+}

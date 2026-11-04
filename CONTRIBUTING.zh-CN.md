@@ -2,7 +2,7 @@
 
 [English](CONTRIBUTING.md) · [简体中文](CONTRIBUTING.zh-CN.md)
 
-本仓库维护工具配方。OCP 应用、CLI、安装后端或软件包协议的改动在 [OCP](https://github.com/harmony-contrib/ocp) 维护。新增工具前，先确认上游许可允许再分发，并有适配 OpenHarmony 的可执行资源。
+本仓库维护工具配方。OCP 应用、CLI、安装后端或软件包协议的改动在 [OCP](https://github.com/openharmony-command-package/ocp) 维护。新增工具前，先确认上游许可允许再分发，并有适配 OpenHarmony 的可执行资源。
 
 ## 新增工具
 
@@ -32,7 +32,7 @@ HNP 包含命令、必要运行资源和许可证。工具 HAP 不声明 UI Abil
 元数据校验需要 Python 3.10+，不会下载资源或执行 `assemble.sh`。构建软件包还需要 OCP 工具仓库和 macOS DevEco SDK：
 
 ```sh
-git clone https://github.com/harmony-contrib/ocp.git ../ocp
+git clone https://github.com/openharmony-command-package/ocp.git ../ocp
 python3 scripts/validate.py --root .
 python3 scripts/build.py --ocp-root ../ocp --abi arm64-v8a --dry-run
 python3 scripts/build.py --ocp-root ../ocp --abi arm64-v8a

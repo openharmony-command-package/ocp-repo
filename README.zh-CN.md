@@ -2,9 +2,9 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-为 [OCP](https://github.com/harmony-contrib/ocp) 提供 OpenHarmony 命令行工具配方。本仓库维护工具版本、下载来源、校验值、组装脚本与发布者信息。
+为 [OCP](https://github.com/openharmony-command-package/ocp) 提供 OpenHarmony 命令行工具配方。本仓库维护工具版本、下载来源、校验值、组装脚本与发布者信息。
 
-本仓库是 **core** 仓库，包发布者为 **RicherFu**。OCP 应用、CLI 和打包工具在独立的 [OCP 仓库](https://github.com/harmony-contrib/ocp) 中维护。
+本仓库是 **core** 仓库，包发布者为 **RicherFu**。OCP 应用、CLI 和打包工具在独立的 [OCP 仓库](https://github.com/openharmony-command-package/ocp) 中维护。
 
 ## 支持的工具
 

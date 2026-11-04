@@ -2,7 +2,7 @@
 
 [English](CONTRIBUTING.md) · [简体中文](CONTRIBUTING.zh-CN.md)
 
-This repository maintains tool recipes. Changes to the OCP app, CLI, installation backend, or package protocol belong in [OCP](https://github.com/harmony-contrib/ocp). Before adding a tool, confirm that its upstream terms allow redistribution and that OpenHarmony-compatible resources are available.
+This repository maintains tool recipes. Changes to the OCP app, CLI, installation backend, or package protocol belong in [OCP](https://github.com/openharmony-command-package/ocp). Before adding a tool, confirm that its upstream terms allow redistribution and that OpenHarmony-compatible resources are available.
 
 ## Adding a tool
 
@@ -32,7 +32,7 @@ An HNP contains commands, required runtime resources, and licenses. A tool HAP d
 Metadata validation requires Python 3.10+ and neither downloads resources nor runs `assemble.sh`. Package builds additionally require the OCP toolkit and a macOS DevEco SDK:
 
 ```sh
-git clone https://github.com/harmony-contrib/ocp.git ../ocp
+git clone https://github.com/openharmony-command-package/ocp.git ../ocp
 python3 scripts/validate.py --root .
 python3 scripts/build.py --ocp-root ../ocp --abi arm64-v8a --dry-run
 python3 scripts/build.py --ocp-root ../ocp --abi arm64-v8a

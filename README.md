@@ -2,9 +2,9 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-Tool recipes for [OCP](https://github.com/harmony-contrib/ocp), the OpenHarmony command package manager. This repository maintains tool versions, download sources, checksums, assembly scripts, and publisher information.
+Tool recipes for [OCP](https://github.com/openharmony-command-package/ocp), the OpenHarmony command package manager. This repository maintains tool versions, download sources, checksums, assembly scripts, and publisher information.
 
-This is the **core** repository, with **RicherFu** as its package publisher. The OCP app, CLI, and packaging toolkit are maintained in the separate [OCP repository](https://github.com/harmony-contrib/ocp).
+This is the **core** repository, with **RicherFu** as its package publisher. The OCP app, CLI, and packaging toolkit are maintained in the separate [OCP repository](https://github.com/openharmony-command-package/ocp).
 
 ## Available tools
 

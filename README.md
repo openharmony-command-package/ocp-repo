@@ -46,7 +46,7 @@ CGO_ENABLED=0 go build -o hello ./hello.go
 
 Keep `GOTOOLCHAIN=local`: upstream automatic toolchain downloads do not contain this OpenHarmony port. Let Go locate its installed root; an existing `GOROOT` must not point to another Go installation.
 
-Native builds require a working `binary-sign-tool` in the terminal's `PATH`; the patched toolchain signs generated OpenHarmony executables and shared libraries, and fails the build if signing fails. This recipe does not include a signer or an SDK. Pure Go builds can use `CGO_ENABLED=0`; cgo additionally requires a device-native C/C++ compiler and matching OpenHarmony SDK configuration. See the [upstream usage guide](https://github.com/openharmony-command-package/go-patch#native-ohos-go-and-automatic-self-signing).
+Native builds require a working `binary-sign-tool` in the terminal's `PATH`; the patched toolchain signs generated OpenHarmony executables and shared libraries, and fails the build if signing fails. OCP's bootstrap package (`ocp.hnp`) provides both `ocp-sign` and `binary-sign-tool` in `/data/service/hnp/bin`. Pure Go builds can use `CGO_ENABLED=0`; cgo additionally requires a device-native C/C++ compiler and matching OpenHarmony SDK configuration. See the [upstream usage guide](https://github.com/openharmony-command-package/go-patch#native-ohos-go-and-automatic-self-signing).
 
 Upstream QEMU validation is separate from OCP installation and execution in an application PTY. Device validation of the OCP Go package is pending.
 

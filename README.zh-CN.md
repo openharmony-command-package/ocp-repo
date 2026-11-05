@@ -46,7 +46,7 @@ CGO_ENABLED=0 go build -o hello ./hello.go
 
 保持 `GOTOOLCHAIN=local`，因为上游自动下载的工具链不包含这份 OpenHarmony 适配。让 Go 自动定位安装目录；已有的 `GOROOT` 不应指向其他 Go 安装。
 
-原生构建需要终端 `PATH` 中有可用的 `binary-sign-tool`；适配工具链会签署生成的 OpenHarmony 可执行文件和共享库，签名失败时构建也会失败。本配方不包含签名器或 SDK。纯 Go 构建可使用 `CGO_ENABLED=0`；cgo 还需要设备端可运行的 C/C++ 编译器及配套 OpenHarmony SDK 配置。详见[上游使用说明](https://github.com/openharmony-command-package/go-patch#native-ohos-go-and-automatic-self-signing)。
+原生构建需要终端 `PATH` 中有可用的 `binary-sign-tool`；适配工具链会签署生成的 OpenHarmony 可执行文件和共享库，签名失败时构建也会失败。OCP 基础包（`ocp.hnp`）已在 `/data/service/hnp/bin` 中内置导出 `ocp-sign` 与 `binary-sign-tool`。纯 Go 构建可使用 `CGO_ENABLED=0`；cgo 还需要设备端可运行的 C/C++ 编译器及配套 OpenHarmony SDK 配置。详见[上游使用说明](https://github.com/openharmony-command-package/go-patch#native-ohos-go-and-automatic-self-signing)。
 
 上游 QEMU 验证与 OCP 安装及应用 PTY 执行分别记录，OCP Go 包的设备验证尚待完成。
 

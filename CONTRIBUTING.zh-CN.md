@@ -17,7 +17,7 @@
 
 组装脚本只在可信构建环境执行。通过 `OCP_ROOT` 调用通用组装器，使用构建器提供的 `OCP_ABI`、`OCP_STAGE`、`OCP_METADATA_DIR` 和 `OCP_COMPONENT_CONFIG`。不要依赖个人绝对路径、要求提权、访问签名材料，或修改主机与设备的安全策略。
 
-HNP 包含命令、必要运行资源和许可证。工具 HAP 不声明 UI Ability、扩展或额外权限。不得导出 `ocp`、`ocp-maker`、`ocp-bm` 等保留命令。依赖不会自动解析，需要提供能够独立运行的工具，或说明限制。
+工具包产物包含命令、必要运行资源和许可证。不得导出 `ocp`、`ocp-maker`、`ocp-bm`、`ocp-sign`、`binary-sign-tool` 等保留命令。依赖不会自动解析，需要提供能够独立运行的工具，或说明限制。
 
 ## 更新版本
 
@@ -38,7 +38,7 @@ python3 scripts/build.py --ocp-root ../ocp --abi arm64-v8a --dry-run
 python3 scripts/build.py --ocp-root ../ocp --abi arm64-v8a
 ```
 
-最后一条命令生成未签名开发产物，不代表设备 BMS 可以安装。产物位于工具仓库的 `dist/bottles/<abi>/<tool>/<version>/`。使用 `--tool zig` 选择工具，使用 `--version 0.16.0` 选择保留的 ARM64 升级测试版本。
+最后一条命令直接生成可安装的 `.tar.gz` 与 `.zip` Bottle 压缩包（内含 `payload.tar.gz` 与 `receipt.json`）。设备端执行 `ocp install` 时会自动解压至 Cellar 目录并调用内置的 `ocp-sign` 完成 ELF64 `.codesign` 自签名，无需再为每个工具单独打包 `.hap` 或在宿主机签名。产物位于工具仓库的 `dist/bottles/<abi>/<tool>/<version>/`。使用 `--tool zig` 选择工具，使用 `--version 0.16.0` 选择保留的 ARM64 升级测试版本。
 
 模拟器调试签名需要提供其 **UDID**，不能用 HDC 的 host:port 地址替代：
 

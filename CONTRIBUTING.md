@@ -17,7 +17,7 @@ The package publisher and upstream author are separate fields. Publisher metadat
 
 Assembly scripts run only in a trusted build environment. Call the common assembler through `OCP_ROOT` and use the supplied `OCP_ABI`, `OCP_STAGE`, `OCP_METADATA_DIR`, and `OCP_COMPONENT_CONFIG`. Do not depend on personal absolute paths, request elevated privileges, access signing materials, or change host or device security policies.
 
-An HNP contains commands, required runtime resources, and licenses. A tool HAP declares no UI Ability, extension, or additional permission. Do not export reserved commands such as `ocp`, `ocp-maker`, or `ocp-bm`. Dependency resolution is not automatic: supply a self-contained tool or document its limitations.
+A package payload contains commands, required runtime resources, and licenses. Do not export reserved commands such as `ocp`, `ocp-maker`, `ocp-bm`, `ocp-sign`, or `binary-sign-tool`. Dependency resolution is not automatic: supply a self-contained tool or document its limitations.
 
 ## Updating a version
 
@@ -38,7 +38,7 @@ python3 scripts/build.py --ocp-root ../ocp --abi arm64-v8a --dry-run
 python3 scripts/build.py --ocp-root ../ocp --abi arm64-v8a
 ```
 
-The last command creates unsigned development artifacts, which do not establish that device BMS can install them. Outputs are written to the toolkit's `dist/bottles/<abi>/<tool>/<version>/` directory. Use `--tool zig` to select a tool and `--version 0.16.0` to select its retained ARM64 upgrade-test version.
+The last command creates installable `.tar.gz` and `.zip` Bottle archives (`payload.tar.gz` + `receipt.json`). When installed on a device, `ocp` unpacks the Bottle into its Cellar directory and runs the built-in `ocp-sign` binary to self-sign all ELF64 binaries on the device—no per-package `.hap` or host-side BMS signing is required. Outputs are written to the toolkit's `dist/bottles/<abi>/<tool>/<version>/` directory. Use `--tool zig` to select a tool and `--version 0.16.0` to select its retained ARM64 upgrade-test version.
 
 For emulator debug signing, supply its **UDID**, not an HDC host:port target:
 

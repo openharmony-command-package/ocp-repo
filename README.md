@@ -20,6 +20,7 @@ Zig recipes cover `arm64-v8a`, `x86_64`, and `armeabi-v7a`. Device validation cu
 Register the deployed package index supplied by a maintainer, then install a tool:
 
 ```sh
+eval "$(/data/service/hnp/bin/ocp shellenv)"
 ocp tap add core <repository-index-url>
 ocp update
 ocp install core/zig

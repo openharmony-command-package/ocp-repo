@@ -20,6 +20,7 @@ Zig 配方覆盖 `arm64-v8a`、`x86_64` 和 `armeabi-v7a`。当前设备验证�
 注册维护者提供的已部署软件包索引，再安装工具：
 
 ```sh
+eval "$(/data/service/hnp/bin/ocp shellenv)"
 ocp tap add core <仓库索引地址>
 ocp update
 ocp install core/zig

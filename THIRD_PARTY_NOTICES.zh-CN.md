@@ -13,3 +13,9 @@ Zig 资源来自 [openharmony-zig/zig-patch](https://github.com/openharmony-zig/
 Go 资源来自 [openharmony-command-package/go-patch](https://github.com/openharmony-command-package/go-patch/releases/tag/v1.27.3)，基于 Go 1.27.3。Go 与适配仓库使用 BSD 3-Clause 许可证。需要保留顶层 `LICENSE`、`PATENTS`、源码版权声明，以及随包提供的 `ohos-port/LICENSE` 和 `ohos-port/THIRD-PARTY-NOTICES.md`；第三方源码子目录保留各自的声明。
 
 Go 组装器保留完整上游目录，包括可复用的 OpenHarmony 适配内容。外部签名工具、OpenHarmony SDK 与原生 C/C++ 编译器不由本配方提供，各自保留原有许可证。来源与归属见[适配项目的许可说明](https://github.com/openharmony-command-package/go-patch/blob/main/THIRD-PARTY-NOTICES.md)。
+
+Zsh（含 Oh My Zsh）资源构建自 `openharmony-command-package/zsh-patch`（`zsh 5.9.2`、`ohmyzsh` 与 `ncurses 6.5`）。Zsh 使用宽松的类 MIT Zsh 许可证（注意上游 `LICENCE` 说明部分可选 shell 函数带 GPL 声明）；Oh My Zsh 与 `ncurses`（含内置 terminfo 数据库）使用 MIT/X11 许可证。打包产物保留 `LICENSE-ZSH` 与 `LICENSE-OHMYZSH`。
+
+Vim 资源构建自 `openharmony-command-package/vim-patch`（`vim 9.2.1448` 与 `ncurses 6.5`）。Vim 使用 Vim 慈善许可协议（Vim License）；按其第 II 条修改分发要求，产物保留未修改的 `LICENSE-VIM`，对应源码补丁公开发布于 `vim-patch`（`patches/vim-ohos-9.2.1448.patch`）。附带 `ncurses` 与 terminfo 保留 MIT/X11 许可证。
+
+Neovim 资源构建自 `openharmony-command-package/nvim-patch`（`neovim 0.12.7`）。Neovim 主体采用 Apache-2.0 许可证，源自 Vim 的部分延续 Vim 许可证（包内保留 `LICENSE-NEOVIM`）。静态链接依赖与内置 tree-sitter 解析器保留各自上游许可证：`libuv`（MIT）、`LuaJIT` / `Lua 5.1.5`（MIT）、`unibilium`（LGPL-3.0+）、`utf8proc`（MIT + Unicode）、`lpeg`（MIT）、`luv`（Apache-2.0）、`lua-compat-5.3`（MIT）、`ncurses` terminfo（MIT/X11）、`tree-sitter`（MIT），以及 7 个内置语法解析器（`tree-sitter-c`、`tree-sitter-lua`、`tree-sitter-vim`、`tree-sitter-vimdoc`、`tree-sitter-query`、`tree-sitter-markdown`，均为上游 MIT / Apache-2.0）。

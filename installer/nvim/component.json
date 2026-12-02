@@ -1,0 +1,17 @@
+{
+  "name": "nvim",
+  "publisher": {
+    "name": "RicherFu",
+    "url": "https://github.com/richerfu"
+  },
+  "bootstrap": false,
+  "version": "0.12.7",
+  "release": "https://github.com/openharmony-command-package/nvim-patch",
+  "commands": {
+    "nvim": "bin/nvim"
+  },
+  "command_types": {
+    "nvim": "script"
+  },
+  "source_dir": "../nvim-patch/.work/ocp-stage/{abi}"
+}

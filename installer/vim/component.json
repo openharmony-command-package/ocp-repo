@@ -1,0 +1,19 @@
+{
+  "name": "vim",
+  "publisher": {
+    "name": "RicherFu",
+    "url": "https://github.com/richerfu"
+  },
+  "bootstrap": false,
+  "version": "9.2.1448",
+  "release": "https://github.com/openharmony-command-package/vim-patch",
+  "commands": {
+    "vim": "bin/vim",
+    "vimdiff": "bin/vimdiff"
+  },
+  "command_types": {
+    "vim": "script",
+    "vimdiff": "script"
+  },
+  "source_dir": "../vim-patch/.work/ocp-stage/{abi}"
+}

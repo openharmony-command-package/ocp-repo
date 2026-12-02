@@ -1,0 +1,19 @@
+{
+  "name": "zsh",
+  "publisher": {
+    "name": "RicherFu",
+    "url": "https://github.com/richerfu"
+  },
+  "bootstrap": false,
+  "version": "5.9.2",
+  "release": "https://github.com/openharmony-command-package/zsh-patch",
+  "commands": {
+    "zsh": "bin/zsh",
+    "oh-my-zsh": "bin/oh-my-zsh"
+  },
+  "command_types": {
+    "zsh": "script",
+    "oh-my-zsh": "script"
+  },
+  "source_dir": "../zsh-patch/.work/ocp-stage/{abi}"
+}

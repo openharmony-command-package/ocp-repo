@@ -49,8 +49,15 @@ def main():
         selected = config if version == component['version'] else config.parent / 'versions' / (version + '.json')
         validate(selected)
         metadata = json.loads(selected.read_text())
-        if args.abi not in metadata.get('assets', {}):
-            parser.error(f"{component['name']} {version} has no {args.abi} resource")
+        if 'assets' in metadata:
+            if args.abi not in metadata['assets']:
+                parser.error(f"{component['name']} {version} has no {args.abi} resource")
+        elif 'source_dir' in metadata:
+            source_path = Path(metadata['source_dir'].format(abi=args.abi)).expanduser()
+            if not source_path.is_absolute():
+                source_path = toolkit / source_path
+            if not args.dry_run and not source_path.is_dir():
+                parser.error(f"{component['name']} {version} has no {args.abi} source directory: {source_path}")
         argv = [sys.executable, str(command), 'bottle', component['name'], '--version', version,
                 '--tap', tap, '--config', str(config), '--abi', args.abi]
         if args.debug_udid:

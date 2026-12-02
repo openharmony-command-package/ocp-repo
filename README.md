@@ -12,6 +12,9 @@ This is the **core** repository, with **RicherFu** as its package publisher. The
 | --- | --- | --- | --- |
 | Zig | 0.17.0 | `zig` | [openharmony-zig/zig-patch](https://github.com/openharmony-zig/zig-patch/releases/tag/0.17.0) |
 | Go | 1.27.3 | `go`, `gofmt` | [openharmony-command-package/go-patch](https://github.com/openharmony-command-package/go-patch/releases/tag/v1.27.3) |
+| Zsh (Oh My Zsh) | 5.9.2 | `zsh`, `oh-my-zsh` | [openharmony-command-package/zsh-patch](https://github.com/openharmony-command-package/zsh-patch) |
+| Vim | 9.2.1448 | `vim`, `vimdiff` | [openharmony-command-package/vim-patch](https://github.com/openharmony-command-package/vim-patch) |
+| Neovim | 0.12.7 | `nvim` | [openharmony-command-package/nvim-patch](https://github.com/openharmony-command-package/nvim-patch) |
 
 Zig recipes cover `arm64-v8a`, `x86_64`, and `armeabi-v7a`. Device validation currently covers installation, upgrade, removal, and PTY compilation on the DevEco ARM64 2in1 emulator. Other architectures have pinned download metadata but have not passed device validation. An ARM64 0.16.0 recipe is retained for upgrade testing.
 
@@ -50,6 +53,24 @@ Keep `GOTOOLCHAIN=local`: upstream automatic toolchain downloads do not contain 
 Native builds require a working `binary-sign-tool` in the terminal's `PATH`; the patched toolchain signs generated OpenHarmony executables and shared libraries, and fails the build if signing fails. OCP's bootstrap package (`ocp.hnp`) provides both `ocp-sign` and `binary-sign-tool` in `/data/service/hnp/bin`. Pure Go builds can use `CGO_ENABLED=0`; cgo additionally requires a device-native C/C++ compiler and matching OpenHarmony SDK configuration. See the [upstream usage guide](https://github.com/openharmony-command-package/go-patch#native-ohos-go-and-automatic-self-signing).
 
 Upstream QEMU validation is separate from OCP installation and execution in an application PTY. Device validation of the OCP Go package is pending.
+
+## Zsh (Oh My Zsh), Vim, and Neovim
+
+The `zsh`, `vim`, and `nvim` recipes provide out-of-the-box OpenHarmony terminal tools with self-contained wrappers (`command_types: script`), bundled `terminfo`, and relocatable runtime assets (`arm64-v8a`, `x86_64`, and `armeabi-v7a`):
+
+- **Out-of-the-box usage**:
+  ```sh
+  eval "$(/data/service/hnp/bin/ocp shellenv)"
+  ocp install core/zsh
+  ocp install core/vim
+  ocp install core/nvim
+  zsh
+  ```
+  - **Zsh (`core/zsh`)**: Exports `zsh` (`5.9.2` with 20 static modules and `zsh/regex` autoloaded) and `oh-my-zsh`. The wrapper sets `FPATH`, `TERMINFO`, `ZSH`, `ZDOTDIR`, writable `HOME`, `TMPDIR`, `ZSH_CACHE_DIR`, and `ZSH_COMPDUMP` automatically; run `oh-my-zsh init` to copy starter `.zshenv`/`.zshrc` files into writable `HOME` for customization.
+  - **Vim (`core/vim`)**: Exports `vim` (`9.2.1448`, `+huge`, static `ncursesw`) and `vimdiff`. Defaults `shell=/system/bin/sh`, `mouse=`, and `/data/local/tmp` temporary directories, and automatically exports `VIM` and `VIMRUNTIME`.
+  - **Neovim (`core/nvim`)**: Exports `nvim` (`0.12.7`) with patched `libuv` (`io_uring` disabled on `__OHOS__`, empty/NULL `passwd` fallback, `/data/local/tmp` tmpdir), `LuaJIT` with JIT disabled (`-DLUAJIT_DISABLE_JIT`) on `arm64-v8a`/`x86_64` or `Lua 5.1.5` (`-DPREFER_LUA=ON`) on `armeabi-v7a`, and 7 bundled tree-sitter `.so` parsers (`c`, `lua`, `vim`, `vimdoc`, `query`, `markdown`, `markdown_inline`) self-signed in the OCP Cellar by `ocp-sign`.
+- **Local `source_dir` assembly**: Until release tarballs are published on GitHub Releases and switched to `assets`, these recipes assemble from sibling build directories via `"source_dir": "../<tool>-patch/.work/ocp-stage/{abi}"` (run `python3 scripts/manage.py stage-ocp --arch all` in each companion `-patch` repository before `scripts/build.py`). Note `scripts/validate.py` validates recipe metadata offline without requiring sibling build outputs.
+- **Validation status**: `arm64-v8a` Bottles passed end-to-end OCP Cellar validation (`ocp tap add`, `ocp update`, `ocp install`, `ocp-sign --check` on executables and all 7 `.so` parsers, out-of-the-box execution under `ocp shellenv`, and `ocp uninstall`) on the DevEco ARM64 API 26 2in1 emulator. `x86_64` and `armeabi-v7a` Bottles are built and structurally verified, without device execution. On the tested commercial 2in1 device (`HAD-W32`, API 26), `hdc shell` (`u:r:sh:s0`) blocks direct ELF64 execution in `/data/local/tmp` (`Permission denied`, `rc=126`); execution on commercial hardware requires an authorized OCP or terminal host application.
 
 ## Contributing
 

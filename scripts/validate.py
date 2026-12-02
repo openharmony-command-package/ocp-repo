@@ -31,6 +31,13 @@ def validate(path):
         resource=PurePosixPath(executable)
         if resource.is_absolute() or '..' in resource.parts:
             raise ValueError(f'{path}: command escapes package')
+    for command, kind in formula.get('command_types',{}).items():
+        if command not in formula['commands'] or kind not in ('elf','script'):
+            raise ValueError(f'{path}: invalid command_types entry for {command}')
+    if 'source_dir' in formula:
+        source_dir = formula['source_dir']
+        if not isinstance(source_dir, str) or not source_dir.strip() or any(ord(c) < 32 or ord(c) == 127 for c in source_dir):
+            raise ValueError(f'{path}: invalid source_dir')
     for abi, asset in formula.get('assets',{}).items():
         if abi not in ['arm64-v8a','x86_64','armeabi-v7a'] or not re.fullmatch(r'[0-9a-f]{64}',asset['sha256']):
             raise ValueError(f'{path}: invalid ABI or SHA-256')

@@ -6,36 +6,37 @@
 
 ## 新增工具
 
-创建 `installer/<tool>/component.json` 和可执行的 `assemble.sh`，参考 Zig 配方与 [配方格式](schemas/formula.schema.json)。配方声明以下内容：
+创建纯声明式的 `installer/<tool>/component.json`，遵循[配方格式](schemas/formula.schema.json)（禁止添加 `assemble.sh` 等任何自定义脚本）。配方声明以下内容：
 
-- 工具名、三段数字版本号与导出命令。
-- 各支持 ABI 的下载 URL、SHA-256 与归档根目录。
+- 工具名、默认三段数字版本号与导出命令（可选 `command_types`）。
+- 使用白名单占位符（`{name}`、`{version}`、`{abi}`、`{arch}`、`{arch_url}`）的 `source.url` / `source.root` 模板及可选 `arch_map`。
+- `versions` 映射表，列出每个支持版本与 ABI 的 SHA-256 校验值。
 - 包发布者 `publisher.name`，以及可选的维护者地址 `publisher.url`。
-- 上游项目或发布地址 `release`。
+- 上游项目或发布地址模板 `release`。
 
 包发布者与上游作者是不同字段。发布者元数据是仓库声明，不能证明签名身份。
 
-组装脚本只在可信构建环境执行。通过 `OCP_ROOT` 调用通用组装器，使用构建器提供的 `OCP_ABI`、`OCP_STAGE`、`OCP_METADATA_DIR` 和 `OCP_COMPONENT_CONFIG`。不要依赖个人绝对路径、要求提权、访问签名材料，或修改主机与设备的安全策略。
+OCP 工具链在组装阶段自行注入 `{version}` / `{abi}` / `{arch}`、下载并校验归档、完成打包，全程不执行本仓库中的任何贡献者脚本。请勿在本仓库添加 `.sh`、`.py`、符号链接或可执行文件。
 
 工具包产物包含命令、必要运行资源和许可证。不得导出 `ocp`、`ocp-maker`、`ocp-bm`、`ocp-sign`、`binary-sign-tool` 等保留命令。依赖不会自动解析，需要提供能够独立运行的工具，或说明限制。
 
 ## 更新版本
 
-1. 从上游官方发布中获取资源，逐个核对下载 URL、ABI 和 SHA-256。
-2. 更新 `component.json`。仅把仍支持或用于升级测试的旧配方保留在 `versions/<version>.json`。
-3. 保留上游许可证、版权文件与运行资源，说明平台要求或行为的变化。
-4. 运行 `python3 scripts/validate.py --root .`，一起提交配方、脚本与文档。
+1. 从上游官方发布中获取资源，逐个核对模板 URL、ABI 与 SHA-256。
+2. 更新 `component.json` 中的 `version` 与 `versions` 映射（仅把仍支持或用于升级测试的旧版本保留在 `versions` 中）。
+3. 确认上游归档保留了许可证、版权文件与运行资源，并说明平台要求或行为变化。
+4. 运行 `python3 ../ocp/scripts/check-formulas.py --root . --strict-tap`，将声明式配方与文档一起提交。
 5. 维护者审核具体 commit 后才进行可信构建；审核后的改动需要重新审核。
 
 ## 构建
 
-元数据校验需要 Python 3.10+，不会下载资源或执行 `assemble.sh`。构建软件包还需要 OCP 工具仓库和 macOS DevEco SDK：
+元数据校验使用 OCP 工具链的离线严格校验器（`check-formulas.py --strict-tap`），不会下载资源，本仓库也不含任何可执行脚本。构建软件包还需要 OCP 工具仓库和 macOS DevEco SDK：
 
 ```sh
 git clone https://github.com/openharmony-command-package/ocp.git ../ocp
-python3 scripts/validate.py --root .
-python3 scripts/build.py --ocp-root ../ocp --abi arm64-v8a --dry-run
-python3 scripts/build.py --ocp-root ../ocp --abi arm64-v8a
+python3 ../ocp/scripts/check-formulas.py --root . --strict-tap
+python3 ../ocp/scripts/ocp.py build-tap --repo . --abi arm64-v8a --dry-run
+python3 ../ocp/scripts/ocp.py build-tap --repo . --abi arm64-v8a
 ```
 
 最后一条命令直接生成可安装的 `.tar.gz` 与 `.zip` Bottle 压缩包（内含 `payload.tar.gz` 与 `receipt.json`）。设备端执行 `ocp install` 时会自动解压至 Cellar 目录并调用内置的 `ocp-sign` 完成 ELF64 `.codesign` 自签名，无需再为每个工具单独打包 `.hap` 或在宿主机签名。产物位于工具仓库的 `dist/bottles/<abi>/<tool>/<version>/`。使用 `--tool zig` 选择工具，使用 `--version 0.16.0` 选择保留的 ARM64 升级测试版本。
@@ -43,7 +44,7 @@ python3 scripts/build.py --ocp-root ../ocp --abi arm64-v8a
 模拟器调试签名需要提供其 **UDID**，不能用 HDC 的 host:port 地址替代：
 
 ```sh
-python3 scripts/build.py --ocp-root ../ocp --abi arm64-v8a \
+python3 ../ocp/scripts/ocp.py build-tap --repo . --abi arm64-v8a \
   --debug-udid "$OCP_EMULATOR_UDID"
 ```
 

@@ -1,27 +1,33 @@
 {
+  "schema_version": 3,
   "name": "zig",
-  "publisher": {"name": "RicherFu", "url": "https://github.com/richerfu"},
+  "publisher": {
+    "name": "RicherFu",
+    "url": "https://github.com/richerfu"
+  },
   "bootstrap": false,
   "version": "0.17.0",
-  "release": "https://github.com/openharmony-zig/zig-patch/releases/tag/0.17.0",
+  "release": "https://github.com/openharmony-zig/zig-patch/releases/tag/{version}",
   "commands": {
     "zig": "zig"
   },
-  "assets": {
-    "arm64-v8a": {
-      "url": "https://github.com/openharmony-zig/zig-patch/releases/download/0.17.0/zig-aarch64-linux-ohos-baseline.tar.xz",
-      "sha256": "6a88bf708e3a97f64265498d753fcdb6e162e8542d1a55b15ede0b7a6f549b2a",
-      "root": "zig-aarch64-linux-ohos-baseline"
+  "source": {
+    "url": "https://github.com/openharmony-zig/zig-patch/releases/download/{version}/zig-{arch_url}.tar.xz",
+    "root": "zig-{arch}",
+    "arch_map": {
+      "arm64-v8a": "aarch64-linux-ohos-baseline",
+      "x86_64": "x86_64-linux-ohos-baseline",
+      "armeabi-v7a": "arm-linux-ohoseabi-generic+v7a"
+    }
+  },
+  "versions": {
+    "0.17.0": {
+      "arm64-v8a": "6a88bf708e3a97f64265498d753fcdb6e162e8542d1a55b15ede0b7a6f549b2a",
+      "x86_64": "dc2865b8781e6ddc8e5aa48f9697eecfe5b01bd8f8005553fcd1e775b2dd4794",
+      "armeabi-v7a": "65211b6485b9ba5291333a5b69a0fa8b99730fbc2080a0a8f10c4870a210c2e0"
     },
-    "x86_64": {
-      "url": "https://github.com/openharmony-zig/zig-patch/releases/download/0.17.0/zig-x86_64-linux-ohos-baseline.tar.xz",
-      "sha256": "dc2865b8781e6ddc8e5aa48f9697eecfe5b01bd8f8005553fcd1e775b2dd4794",
-      "root": "zig-x86_64-linux-ohos-baseline"
-    },
-    "armeabi-v7a": {
-      "url": "https://github.com/openharmony-zig/zig-patch/releases/download/0.17.0/zig-arm-linux-ohoseabi-generic%2Bv7a.tar.xz",
-      "sha256": "65211b6485b9ba5291333a5b69a0fa8b99730fbc2080a0a8f10c4870a210c2e0",
-      "root": "zig-arm-linux-ohoseabi-generic+v7a"
+    "0.16.0": {
+      "arm64-v8a": "7ebbeb0d6d2dc15944df80aaca35eb9817476bf94f5ec94d1dc9bd55f7e8d330"
     }
   }
 }

@@ -6,36 +6,37 @@ This repository maintains tool recipes. Changes to the OCP app, CLI, installatio
 
 ## Adding a tool
 
-Create `installer/<tool>/component.json` and an executable `assemble.sh`. Follow the Zig recipe and [formula schema](schemas/formula.schema.json). A recipe declares:
+Create a pure declarative `installer/<tool>/component.json` following the [formula schema](schemas/formula.schema.json) (no `assemble.sh` or other custom scripts are permitted). A recipe declares:
 
-- A tool name, a three-part numeric version, and exported commands.
-- A download URL, SHA-256, and archive root for each supported ABI.
+- A tool name, default three-part numeric version, and exported commands (with optional `command_types`).
+- A `source` URL/root template using allow-listed placeholders (`{name}`, `{version}`, `{abi}`, `{arch}`, `{arch_url}`) and optional per-ABI `arch_map`.
+- A `versions` map giving the exact SHA-256 for each supported version and ABI.
 - The package publisher in `publisher.name`, with an optional `publisher.url`.
-- The upstream project or release URL in `release`.
+- The upstream project or release URL template in `release`.
 
 The package publisher and upstream author are separate fields. Publisher metadata is a repository declaration, not proof of signing identity.
 
-Assembly scripts run only in a trusted build environment. Call the common assembler through `OCP_ROOT` and use the supplied `OCP_ABI`, `OCP_STAGE`, `OCP_METADATA_DIR`, and `OCP_COMPONENT_CONFIG`. Do not depend on personal absolute paths, request elevated privileges, access signing materials, or change host or device security policies.
+OCP resolves templates, downloads verified archives, verifies SHA-256 checksums, and assembles packages directly inside the OCP toolkit without executing any recipe scripts. Do not add `.sh`, `.py`, symlinks, or executable files anywhere in this repository.
 
 A package payload contains commands, required runtime resources, and licenses. Do not export reserved commands such as `ocp`, `ocp-maker`, `ocp-bm`, `ocp-sign`, or `binary-sign-tool`. Dependency resolution is not automatic: supply a self-contained tool or document its limitations.
 
 ## Updating a version
 
-1. Obtain resources from an official upstream release and verify the URL, ABI, and SHA-256 for each asset.
-2. Update `component.json`. Keep older recipes in `versions/<version>.json` only when still supported or needed for upgrade tests.
-3. Preserve upstream licenses, copyright files, and runtime resources. Document changes to platform requirements or behavior.
-4. Run `python3 scripts/validate.py --root .` and submit the recipe, scripts, and documentation together.
+1. Obtain resources from an official upstream release and verify the URL template, ABI, and SHA-256 for each asset.
+2. Update `component.json` (`version` and `versions` entries; keep older version entries in `versions` only when still supported or needed for upgrade tests).
+3. Ensure upstream archives preserve licenses, copyright files, and runtime resources. Document changes to platform requirements or behavior.
+4. Run `python3 ../ocp/scripts/check-formulas.py --root . --strict-tap` and submit the declarative recipe and documentation together.
 5. Maintainers review the exact commit before a trusted build. Changes made after review require another review.
 
 ## Building
 
-Metadata validation requires Python 3.10+ and neither downloads resources nor runs `assemble.sh`. Package builds additionally require the OCP toolkit and a macOS DevEco SDK:
+Metadata validation requires the OCP toolkit's offline validator (`check-formulas.py --strict-tap`) and neither downloads resources nor runs any contributor scripts (none exist in this repo). Package builds additionally require the OCP toolkit and a macOS DevEco SDK:
 
 ```sh
 git clone https://github.com/openharmony-command-package/ocp.git ../ocp
-python3 scripts/validate.py --root .
-python3 scripts/build.py --ocp-root ../ocp --abi arm64-v8a --dry-run
-python3 scripts/build.py --ocp-root ../ocp --abi arm64-v8a
+python3 ../ocp/scripts/check-formulas.py --root . --strict-tap
+python3 ../ocp/scripts/ocp.py build-tap --repo . --abi arm64-v8a --dry-run
+python3 ../ocp/scripts/ocp.py build-tap --repo . --abi arm64-v8a
 ```
 
 The last command creates installable `.tar.gz` and `.zip` Bottle archives (`payload.tar.gz` + `receipt.json`). When installed on a device, `ocp` unpacks the Bottle into its Cellar directory and runs the built-in `ocp-sign` binary to self-sign all ELF64 binaries on the device—no per-package `.hap` or host-side BMS signing is required. Outputs are written to the toolkit's `dist/bottles/<abi>/<tool>/<version>/` directory. Use `--tool zig` to select a tool and `--version 0.16.0` to select its retained ARM64 upgrade-test version.
@@ -43,7 +44,7 @@ The last command creates installable `.tar.gz` and `.zip` Bottle archives (`payl
 For emulator debug signing, supply its **UDID**, not an HDC host:port target:
 
 ```sh
-python3 scripts/build.py --ocp-root ../ocp --abi arm64-v8a \
+python3 ../ocp/scripts/ocp.py build-tap --repo . --abi arm64-v8a \
   --debug-udid "$OCP_EMULATOR_UDID"
 ```
 

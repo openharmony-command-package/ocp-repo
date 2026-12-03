@@ -1,4 +1,5 @@
 {
+  "schema_version": 3,
   "name": "vim",
   "publisher": {
     "name": "RicherFu",
@@ -6,7 +7,7 @@
   },
   "bootstrap": false,
   "version": "9.2.1448",
-  "release": "https://github.com/openharmony-command-package/vim-patch/releases/tag/v9.2.1448",
+  "release": "https://github.com/openharmony-command-package/vim-patch/releases/tag/v{version}",
   "commands": {
     "vim": "bin/vim",
     "vimdiff": "bin/vimdiff"
@@ -15,21 +16,15 @@
     "vim": "script",
     "vimdiff": "script"
   },
-  "assets": {
-    "arm64-v8a": {
-      "url": "https://github.com/openharmony-command-package/vim-patch/releases/download/v9.2.1448/vim-9.2.1448-openharmony-arm64.tar.gz",
-      "sha256": "7095bdd3708e8560a8f7b217a3103b9f3c8c5325b99a90ff80aa65a6e75e3246",
-      "root": "vim-9.2.1448-openharmony-arm64"
-    },
-    "x86_64": {
-      "url": "https://github.com/openharmony-command-package/vim-patch/releases/download/v9.2.1448/vim-9.2.1448-openharmony-x86_64.tar.gz",
-      "sha256": "1f8bdcc6d2dc4872b931b57e24e4a119ad8898b36f9a034d73c1be935d142f07",
-      "root": "vim-9.2.1448-openharmony-x86_64"
-    },
-    "armeabi-v7a": {
-      "url": "https://github.com/openharmony-command-package/vim-patch/releases/download/v9.2.1448/vim-9.2.1448-openharmony-armv7a.tar.gz",
-      "sha256": "eca00e9ec126abffdbc143d134cc04bb10137e6785cf5f39090bb128c85a618f",
-      "root": "vim-9.2.1448-openharmony-armv7a"
+  "source": {
+    "url": "https://github.com/openharmony-command-package/vim-patch/releases/download/v{version}/vim-{version}-openharmony-{arch}.tar.gz",
+    "root": "vim-{version}-openharmony-{arch}"
+  },
+  "versions": {
+    "9.2.1448": {
+      "arm64-v8a": "7095bdd3708e8560a8f7b217a3103b9f3c8c5325b99a90ff80aa65a6e75e3246",
+      "x86_64": "1f8bdcc6d2dc4872b931b57e24e4a119ad8898b36f9a034d73c1be935d142f07",
+      "armeabi-v7a": "eca00e9ec126abffdbc143d134cc04bb10137e6785cf5f39090bb128c85a618f"
     }
   }
 }

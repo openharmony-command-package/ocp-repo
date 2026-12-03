@@ -2,7 +2,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-Tool recipes for [OCP](https://github.com/openharmony-command-package/ocp), the OpenHarmony command package manager. This repository maintains tool versions, download sources, checksums, assembly scripts, and publisher information.
+Tool recipes for [OCP](https://github.com/openharmony-command-package/ocp), the OpenHarmony command package manager. This repository maintains declarative tool metadata only — versions, URL templates (`{version}`, `{abi}`, `{arch}`, `{arch_url}`), SHA-256 checksums, and publisher declarations — with zero custom executable scripts for improved security.
 
 This is the **core** repository, with **RicherFu** as its package publisher. The OCP app, CLI, and packaging toolkit are maintained in the separate [OCP repository](https://github.com/openharmony-command-package/ocp).
 
@@ -70,7 +70,7 @@ The `zsh`, `vim`, and `nvim` recipes provide out-of-the-box OpenHarmony terminal
   - **Zsh (`core/zsh`)**: Exports `zsh` (`5.9.2` with 20 static modules and `zsh/regex` autoloaded) and `oh-my-zsh`. The wrapper sets `FPATH`, `TERMINFO`, `ZSH`, `ZDOTDIR`, writable `HOME`, `TMPDIR`, `ZSH_CACHE_DIR`, and `ZSH_COMPDUMP` automatically; run `oh-my-zsh init` to copy starter `.zshenv`/`.zshrc` files into writable `HOME` for customization.
   - **Vim (`core/vim`)**: Exports `vim` (`9.2.1448`, `+huge`, static `ncursesw`) and `vimdiff`. Defaults `shell=/system/bin/sh`, `mouse=`, and `/data/local/tmp` temporary directories, and automatically exports `VIM` and `VIMRUNTIME`.
   - **Neovim (`core/nvim`)**: Exports `nvim` (`0.12.7`) with patched `libuv` (`io_uring` disabled on `__OHOS__`, empty/NULL `passwd` fallback, `/data/local/tmp` tmpdir), `LuaJIT` with JIT disabled (`-DLUAJIT_DISABLE_JIT`) on `arm64-v8a`/`x86_64` or `Lua 5.1.5` (`-DPREFER_LUA=ON`) on `armeabi-v7a`, and 7 bundled tree-sitter `.so` parsers (`c`, `lua`, `vim`, `vimdoc`, `query`, `markdown`, `markdown_inline`) self-signed in the OCP Cellar by `ocp-sign`.
-- **Pinned release `assets`**: The `zsh`, `vim`, `nvim`, and `llvm` recipes download verified tarballs directly from the published `openharmony-command-package/*-patch` GitHub Releases with pinned SHA-256 checksums across `arm64-v8a`, `x86_64`, and `armeabi-v7a` (`scripts/validate.py` validates recipe metadata offline).
+- **Declarative URL template recipes (`schema_version: 3`)**: The `zsh`, `vim`, `nvim`, and `llvm` recipes declare URL templates and per-version/ABI SHA-256 checksums matching the published `openharmony-command-package/*-patch` GitHub Releases across `arm64-v8a`, `x86_64`, and `armeabi-v7a`; OCP injects `{version}`, `{abi}`, and `{arch}` at packaging/resolution time with zero contributor scripts (`check-formulas.py --strict-tap` validates offline).
 - **Validation status**: `arm64-v8a` Bottles passed end-to-end OCP Cellar validation (`ocp tap add`, `ocp update`, `ocp install`, `ocp-sign --check`, out-of-the-box execution under `ocp shellenv`, and `ocp uninstall`) on the DevEco ARM64 API 26 2in1 emulator. `x86_64` and `armeabi-v7a` Bottles are built and structurally verified, without device execution. On the tested commercial 2in1 device (`HAD-W32`, API 26), `hdc shell` (`u:r:sh:s0`) blocks direct ELF64 execution in `/data/local/tmp` (`Permission denied`, `rc=126`); execution on commercial hardware requires an authorized OCP or terminal host application.
 
 ## LLVM / Clang / LLD (`core/llvm`)
@@ -90,10 +90,10 @@ The `llvm` (`23.1.7`) recipe provides an out-of-the-box OpenHarmony C/C++ compil
 
 ## Contributing
 
-Recipes live in `installer/<tool>/`, with a `component.json`, an `assemble.sh`, and optional versioned recipes. To check metadata locally:
+Recipes live in `installer/<tool>/component.json` as pure declarative JSON (`source` URL/root templates plus `versions` SHA-256 maps, with no `assemble.sh` or other custom scripts). To check metadata locally and verify the repository contains no scripts:
 
 ```sh
-python3 scripts/validate.py --root .
+python3 ../ocp/scripts/check-formulas.py --root . --strict-tap
 ```
 
 See the [contribution guide](CONTRIBUTING.md) for adding tools, updating versions, building, signing, and publishing. Binaries, build outputs, caches, and signing materials are not committed to this repository.

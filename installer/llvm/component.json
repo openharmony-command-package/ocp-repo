@@ -1,4 +1,5 @@
 {
+  "schema_version": 3,
   "name": "llvm",
   "publisher": {
     "name": "RicherFu",
@@ -6,7 +7,7 @@
   },
   "bootstrap": false,
   "version": "23.1.7",
-  "release": "https://github.com/openharmony-command-package/llvm-patch/releases/tag/v23.1.7",
+  "release": "https://github.com/openharmony-command-package/llvm-patch/releases/tag/v{version}",
   "commands": {
     "clang": "bin/clang",
     "clang++": "bin/clang++",
@@ -57,21 +58,20 @@
     "llvm-size": "script",
     "llvm-strings": "script"
   },
-  "assets": {
-    "arm64-v8a": {
-      "url": "https://github.com/openharmony-command-package/llvm-patch/releases/download/v23.1.7/llvm-23.1.7-openharmony-arm64.tar.gz",
-      "sha256": "cf6f60edcea5cb17fb21ff4fcbd4cea85d5fe3615196acd9dec152d0cfb27a55",
-      "root": "llvm-23.1.7-openharmony-arm64"
-    },
-    "x86_64": {
-      "url": "https://github.com/openharmony-command-package/llvm-patch/releases/download/v23.1.7/llvm-23.1.7-openharmony-amd64.tar.gz",
-      "sha256": "666a2d7640d1d065e0389e5f894fb399a8f0480528639281bd2092e7238e111b",
-      "root": "llvm-23.1.7-openharmony-amd64"
-    },
-    "armeabi-v7a": {
-      "url": "https://github.com/openharmony-command-package/llvm-patch/releases/download/v23.1.7/llvm-23.1.7-openharmony-arm.tar.gz",
-      "sha256": "894d08be850faf437a59d7ad4a1bea464f706c0d7d2c7dac9e64ed5360b1766b",
-      "root": "llvm-23.1.7-openharmony-arm"
+  "source": {
+    "url": "https://github.com/openharmony-command-package/llvm-patch/releases/download/v{version}/llvm-{version}-openharmony-{arch}.tar.gz",
+    "root": "llvm-{version}-openharmony-{arch}",
+    "arch_map": {
+      "arm64-v8a": "arm64",
+      "x86_64": "amd64",
+      "armeabi-v7a": "arm"
+    }
+  },
+  "versions": {
+    "23.1.7": {
+      "arm64-v8a": "cf6f60edcea5cb17fb21ff4fcbd4cea85d5fe3615196acd9dec152d0cfb27a55",
+      "x86_64": "666a2d7640d1d065e0389e5f894fb399a8f0480528639281bd2092e7238e111b",
+      "armeabi-v7a": "894d08be850faf437a59d7ad4a1bea464f706c0d7d2c7dac9e64ed5360b1766b"
     }
   }
 }

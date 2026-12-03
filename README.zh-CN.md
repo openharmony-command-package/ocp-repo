@@ -2,7 +2,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-为 [OCP](https://github.com/openharmony-command-package/ocp) 提供 OpenHarmony 命令行工具配方。本仓库维护工具版本、下载来源、校验值、组装脚本与发布者信息。
+为 [OCP](https://github.com/openharmony-command-package/ocp) 提供 OpenHarmony 命令行工具配方。本仓库采用纯声明式资源维护（仅维护版本、URL 模板 `{version}` / `{abi}` / `{arch}` / `{arch_url}`、SHA-256 校验值与发布者信息），不包含任何自定义可执行脚本，以减少构建与供应链安全风险。
 
 本仓库是 **core** 仓库，包发布者为 **RicherFu**。OCP 应用、CLI 和打包工具在独立的 [OCP 仓库](https://github.com/openharmony-command-package/ocp) 中维护。
 
@@ -70,7 +70,7 @@ CGO_ENABLED=0 go build -o hello ./hello.go
   - **Zsh（`core/zsh`）**：导出 `zsh`（`5.9.2`，静态编译 20 个常用模块并默认启用 `zsh/regex`）与 `oh-my-zsh`。包装脚本自动配置 `FPATH`、`TERMINFO`、`ZSH`、`ZDOTDIR`、可写 `HOME`、`TMPDIR`、`ZSH_CACHE_DIR` 与 `ZSH_COMPDUMP`，无需手动设置环境变量；如需自定义 `.zshrc`，可执行 `oh-my-zsh init` 初始化到可写 `HOME`。
   - **Vim（`core/vim`）**：导出 `vim`（`9.2.1448`，`+huge`，静态链接 `ncursesw`）与 `vimdiff`。默认设置 `shell=/system/bin/sh`、`mouse=` 与 `/data/local/tmp` 临时目录，并自动配置 `VIM` 与 `VIMRUNTIME`。
   - **Neovim（`core/nvim`）**：导出 `nvim`（`0.12.7`），集成适配后的 `libuv`（`__OHOS__` 禁用 `io_uring`、空/NULL `passwd` 回退、`/data/local/tmp` 临时目录）、`arm64-v8a`/`x86_64` 使用关闭 JIT 的 `LuaJIT`（`-DLUAJIT_DISABLE_JIT`）而 `armeabi-v7a` 使用 `Lua 5.1.5`（`-DPREFER_LUA=ON`），并内置 7 个 tree-sitter `.so` 解析器（`c`、`lua`、`vim`、`vimdoc`、`query`、`markdown`、`markdown_inline`），安装到 OCP Cellar 时由 `ocp-sign` 统一完成自签名。
-- **固定 GitHub Releases `assets`**：`zsh`、`vim`、`nvim` 与 `llvm` 配方均直接从已发布的 `openharmony-command-package/*-patch` GitHub Releases 拉取三架构归档并通过固定 SHA-256 校验（`scripts/validate.py` 可完全离线校验配方元数据）。
+- **声明式 URL 模板（`schema_version: 3`）**：`zsh`、`vim`、`nvim` 与 `llvm` 配方均只声明下载链接模板与各版本/ABI 的 SHA-256 校验值，由 OCP 在组装/解析时动态注入 `{version}`、`{abi}` 与 `{arch}` 并从 `openharmony-command-package/*-patch` GitHub Releases 拉取与校验归档，仓库内不含任何自定义脚本（`check-formulas.py --strict-tap` 可完全离线校验）。
 - **验证边界**：`arm64-v8a` Bottle 已在 DevEco ARM64 API 26 2in1 模拟器上完成 OCP Cellar 端到端验证（`ocp tap add`、`ocp update`、`ocp install`、`ocp-sign --check`、`ocp shellenv` 下零额外配置执行以及 `ocp uninstall`）；`x86_64` 与 `armeabi-v7a` Bottle 已完成构建与包结构/ABI 校验，尚未在目标设备运行。在受限商用真机（`HAD-W32`，API 26）上，`hdc shell`（`u:r:sh:s0`）禁止直接执行 `/data/local/tmp` 下的自签名 ELF64 文件（`rc=126`），需在具备相应权限的 OCP / 终端宿主应用中运行。
 
 ## LLVM / Clang / LLD 工具链（`core/llvm`）
@@ -90,10 +90,10 @@ CGO_ENABLED=0 go build -o hello ./hello.go
 
 ## 参与贡献
 
-配方位于 `installer/<tool>/`，包含 `component.json`、`assemble.sh` 和可选的历史版本配方。可以先在本地校验元数据：
+配方位于 `installer/<tool>/component.json`，采用纯声明式 JSON（通过 `source` 与 `versions` 声明 URL/root 模板与校验值，不包含 `assemble.sh` 等任何自定义脚本）。可在本地离线校验元数据与无脚本约束：
 
 ```sh
-python3 scripts/validate.py --root .
+python3 ../ocp/scripts/check-formulas.py --root . --strict-tap
 ```
 
 新增工具、更新版本、构建、签名和发布流程见 [贡献指南](CONTRIBUTING.zh-CN.md)。二进制、构建产物、缓存和签名材料不提交到本仓库。

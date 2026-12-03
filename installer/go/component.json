@@ -1,4 +1,5 @@
 {
+  "schema_version": 3,
   "name": "go",
   "publisher": {
     "name": "RicherFu",
@@ -6,26 +7,25 @@
   },
   "bootstrap": false,
   "version": "1.27.3",
-  "release": "https://github.com/openharmony-command-package/go-patch/releases/tag/v1.27.3",
+  "release": "https://github.com/openharmony-command-package/go-patch/releases/tag/v{version}",
   "commands": {
     "go": "bin/go",
     "gofmt": "bin/gofmt"
   },
-  "assets": {
-    "arm64-v8a": {
-      "url": "https://github.com/openharmony-command-package/go-patch/releases/download/v1.27.3/go1.27.3.openharmony-arm64.tar.gz",
-      "sha256": "bd47e7a65d8e2f87c884424081894d3ac259b9786122eb0f42b57f942666b24e",
-      "root": "go"
-    },
-    "x86_64": {
-      "url": "https://github.com/openharmony-command-package/go-patch/releases/download/v1.27.3/go1.27.3.openharmony-amd64.tar.gz",
-      "sha256": "91afe917a6016313b5372c087dcc5996e6904b48e484dba429f9149cf4b555f2",
-      "root": "go"
-    },
-    "armeabi-v7a": {
-      "url": "https://github.com/openharmony-command-package/go-patch/releases/download/v1.27.3/go1.27.3.openharmony-arm.tar.gz",
-      "sha256": "7762075ec058876b72eb71fd5f8bf61f8bdeba3e69aea72b0ab1b59aa5f839ba",
-      "root": "go"
+  "source": {
+    "url": "https://github.com/openharmony-command-package/go-patch/releases/download/v{version}/go{version}.openharmony-{arch}.tar.gz",
+    "root": "go",
+    "arch_map": {
+      "arm64-v8a": "arm64",
+      "x86_64": "amd64",
+      "armeabi-v7a": "arm"
+    }
+  },
+  "versions": {
+    "1.27.3": {
+      "arm64-v8a": "dd9461e9ee65c6902cc2e9c726ff33d65fb68e41977464675580a0f1cea9b01a",
+      "x86_64": "8ef942f165de7c16812005e57ed94f680ca0b8eb73c6c3e3d27c1fd722aff5fc",
+      "armeabi-v7a": "db654bd03d967105e7555ebe034409022e933387d014b86c0323375549cc352e"
     }
   }
 }

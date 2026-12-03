@@ -15,6 +15,7 @@
 | Zsh (Oh My Zsh) | 5.9.2 | `zsh`、`oh-my-zsh` | [openharmony-command-package/zsh-patch](https://github.com/openharmony-command-package/zsh-patch) |
 | Vim | 9.2.1448 | `vim`、`vimdiff` | [openharmony-command-package/vim-patch](https://github.com/openharmony-command-package/vim-patch) |
 | Neovim | 0.12.7 | `nvim` | [openharmony-command-package/nvim-patch](https://github.com/openharmony-command-package/nvim-patch) |
+| LLVM | 23.1.7 | `clang`、`clang++`、`ld.lld`、`llvm-ar` 等 23 个命令 | [openharmony-command-package/llvm-patch](https://github.com/openharmony-command-package/llvm-patch) |
 
 Zig 配方覆盖 `arm64-v8a`、`x86_64` 和 `armeabi-v7a`。当前设备验证覆盖 DevEco ARM64 2in1 模拟器上的安装、更新、卸载与 PTY 编译。其他架构已固定下载元数据，尚未通过设备验证。另保留 ARM64 的 0.16.0 配方用于升级测试。
 
@@ -69,8 +70,23 @@ CGO_ENABLED=0 go build -o hello ./hello.go
   - **Zsh（`core/zsh`）**：导出 `zsh`（`5.9.2`，静态编译 20 个常用模块并默认启用 `zsh/regex`）与 `oh-my-zsh`。包装脚本自动配置 `FPATH`、`TERMINFO`、`ZSH`、`ZDOTDIR`、可写 `HOME`、`TMPDIR`、`ZSH_CACHE_DIR` 与 `ZSH_COMPDUMP`，无需手动设置环境变量；如需自定义 `.zshrc`，可执行 `oh-my-zsh init` 初始化到可写 `HOME`。
   - **Vim（`core/vim`）**：导出 `vim`（`9.2.1448`，`+huge`，静态链接 `ncursesw`）与 `vimdiff`。默认设置 `shell=/system/bin/sh`、`mouse=` 与 `/data/local/tmp` 临时目录，并自动配置 `VIM` 与 `VIMRUNTIME`。
   - **Neovim（`core/nvim`）**：导出 `nvim`（`0.12.7`），集成适配后的 `libuv`（`__OHOS__` 禁用 `io_uring`、空/NULL `passwd` 回退、`/data/local/tmp` 临时目录）、`arm64-v8a`/`x86_64` 使用关闭 JIT 的 `LuaJIT`（`-DLUAJIT_DISABLE_JIT`）而 `armeabi-v7a` 使用 `Lua 5.1.5`（`-DPREFER_LUA=ON`），并内置 7 个 tree-sitter `.so` 解析器（`c`、`lua`、`vim`、`vimdoc`、`query`、`markdown`、`markdown_inline`），安装到 OCP Cellar 时由 `ocp-sign` 统一完成自签名。
-- **本地 `source_dir` 组装**：在上游 GitHub Releases 发布并切换为 `assets` 前，这三个配方通过 `"source_dir": "../<tool>-patch/.work/ocp-stage/{abi}"` 从同级适配仓库组装（运行 `scripts/build.py` 前需在对应 `-patch` 仓库运行 `python3 scripts/manage.py stage-ocp --arch all`）。`scripts/validate.py` 仅离线校验配方元数据，不依赖同级构建产物。
-- **验证边界**：`arm64-v8a` Bottle 已在 DevEco ARM64 API 26 2in1 模拟器上完成 OCP Cellar 端到端验证（`ocp tap add`、`ocp update`、`ocp install`、可执行文件与全部 7 个 `.so` 解析器的 `ocp-sign --check`、`ocp shellenv` 下零额外配置执行以及 `ocp uninstall`）；`x86_64` 与 `armeabi-v7a` Bottle 已完成构建与包结构/ABI 校验，尚未在目标设备运行。在受限商用真机（`HAD-W32`，API 26）上，`hdc shell`（`u:r:sh:s0`）禁止直接执行 `/data/local/tmp` 下的自签名 ELF64 文件（`rc=126`），需在具备相应权限的 OCP / 终端宿主应用中运行。
+- **本地 `source_dir` 组装**：在上游 GitHub Releases 发布并切换为 `assets` 前，`zsh`、`vim`、`nvim` 与 `llvm` 配方通过 `"source_dir": "../<tool>-patch/.work/ocp-stage/{abi}"` 从同级适配仓库组装（运行 `scripts/build.py` 前需在对应 `-patch` 仓库生成阶段产物）。`scripts/validate.py` 仅离线校验配方元数据，不依赖同级构建产物。
+- **验证边界**：`arm64-v8a` Bottle 已在 DevEco ARM64 API 26 2in1 模拟器上完成 OCP Cellar 端到端验证（`ocp tap add`、`ocp update`、`ocp install`、`ocp-sign --check`、`ocp shellenv` 下零额外配置执行以及 `ocp uninstall`）；`x86_64` 与 `armeabi-v7a` Bottle 已完成构建与包结构/ABI 校验，尚未在目标设备运行。在受限商用真机（`HAD-W32`，API 26）上，`hdc shell`（`u:r:sh:s0`）禁止直接执行 `/data/local/tmp` 下的自签名 ELF64 文件（`rc=126`），需在具备相应权限的 OCP / 终端宿主应用中运行。
+
+## LLVM / Clang / LLD 工具链（`core/llvm`）
+
+`llvm`（`23.1.7`）配方提供开箱即用的 OpenHarmony C/C++ 原生编译工具链（`arm64-v8a`、`x86_64`、`armeabi-v7a`），导出 23 个命令（`clang`、`clang++`、`cc`、`c++`、`cpp`、`ld.lld`、`lld`、`llvm-ar`、`ar`、`llvm-ranlib`、`ranlib`、`llvm-nm`、`nm`、`llvm-objcopy`、`objcopy`、`llvm-strip`、`strip`、`llvm-objdump`、`objdump`、`llvm-readelf`、`readelf`、`llvm-size`、`llvm-strings`），内置 OpenHarmony API 26 sysroot、`__n1` `libc++` 与 `compiler-rt`：
+
+- **开箱即用与自动自签名**：
+  ```sh
+  eval "$(/data/service/hnp/bin/ocp shellenv)"
+  ocp install core/llvm
+  clang hello.c -o hello && ./hello
+  clang++ -std=c++20 hello.cpp -o hello_cpp && ./hello_cpp
+  ```
+- 补丁后的 `ld.lld` 会在链接完成后自动调用 `PATH` 或 `/data/service/hnp/bin` 中的 `binary-sign-tool` / `ocp-sign`（由 `ocp.hnp` 提供，或通过 `BINARY_SIGN_TOOL` 指定；设置 `OHOS_LLD_NO_SIGN=1` 可跳过）为生成的 ELF64 可执行文件与共享库完成 `.codesign` 自签名；C++ 可执行文件默认静态链接 `libc++`，而 `-shared` 动态链接内置 `libc++_shared.so` 并自动注入 `-rpath`。
+- 注意：通过 `links.tsv` 导出含 `+` 的命令名（如 `clang++`、`c++`）需配合已更新的 OCP `ocp.sh`（`ocp_command_name`）。
+- **验证状态**：`arm64-v8a` Bottle 已在 DevEco ARM64 API 26 模拟器上完成完整 OCP Cellar 端到端测试（`ocp install core/llvm`、对 Keg 中 154 个 ELF64 文件及全部 14 个核心 `libexec/*` 与 `lib/*.so*` 通过 `ocp-sign --check`、验证 `cc`/`c++`/`clang++ -shared`/`ar`/`llvm-nm` 编译与自签名运行以及 `ocp uninstall core/llvm`）；`x86_64` 与 `armeabi-v7a` Bottle 已完成构建与校验，尚未上机运行。
 
 ## 参与贡献
 

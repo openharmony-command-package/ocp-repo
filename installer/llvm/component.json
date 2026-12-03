@@ -6,7 +6,7 @@
   },
   "bootstrap": false,
   "version": "23.1.7",
-  "release": "https://github.com/openharmony-command-package/llvm-patch",
+  "release": "https://github.com/openharmony-command-package/llvm-patch/releases/tag/v23.1.7",
   "commands": {
     "clang": "bin/clang",
     "clang++": "bin/clang++",
@@ -57,5 +57,21 @@
     "llvm-size": "script",
     "llvm-strings": "script"
   },
-  "source_dir": "../llvm-patch/.work/ocp-stage/{abi}"
+  "assets": {
+    "arm64-v8a": {
+      "url": "https://github.com/openharmony-command-package/llvm-patch/releases/download/v23.1.7/llvm-23.1.7-openharmony-arm64.tar.gz",
+      "sha256": "cf6f60edcea5cb17fb21ff4fcbd4cea85d5fe3615196acd9dec152d0cfb27a55",
+      "root": "llvm-23.1.7-openharmony-arm64"
+    },
+    "x86_64": {
+      "url": "https://github.com/openharmony-command-package/llvm-patch/releases/download/v23.1.7/llvm-23.1.7-openharmony-amd64.tar.gz",
+      "sha256": "666a2d7640d1d065e0389e5f894fb399a8f0480528639281bd2092e7238e111b",
+      "root": "llvm-23.1.7-openharmony-amd64"
+    },
+    "armeabi-v7a": {
+      "url": "https://github.com/openharmony-command-package/llvm-patch/releases/download/v23.1.7/llvm-23.1.7-openharmony-arm.tar.gz",
+      "sha256": "894d08be850faf437a59d7ad4a1bea464f706c0d7d2c7dac9e64ed5360b1766b",
+      "root": "llvm-23.1.7-openharmony-arm"
+    }
+  }
 }

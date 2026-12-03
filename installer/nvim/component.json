@@ -6,12 +6,28 @@
   },
   "bootstrap": false,
   "version": "0.12.7",
-  "release": "https://github.com/openharmony-command-package/nvim-patch",
+  "release": "https://github.com/openharmony-command-package/nvim-patch/releases/tag/v0.12.7",
   "commands": {
     "nvim": "bin/nvim"
   },
   "command_types": {
     "nvim": "script"
   },
-  "source_dir": "../nvim-patch/.work/ocp-stage/{abi}"
+  "assets": {
+    "arm64-v8a": {
+      "url": "https://github.com/openharmony-command-package/nvim-patch/releases/download/v0.12.7/nvim-0.12.7-openharmony-arm64.tar.gz",
+      "sha256": "2a0c5778a8210a18455b47a7764d864c26210ef7e9d58243df18a07c6e8760b2",
+      "root": "nvim-0.12.7-openharmony-arm64"
+    },
+    "x86_64": {
+      "url": "https://github.com/openharmony-command-package/nvim-patch/releases/download/v0.12.7/nvim-0.12.7-openharmony-x86_64.tar.gz",
+      "sha256": "a9b6ff1118dcac4a816d1a65c4ab9a3beadb2ccc1f999c65ccd7e7f7a904a8d0",
+      "root": "nvim-0.12.7-openharmony-x86_64"
+    },
+    "armeabi-v7a": {
+      "url": "https://github.com/openharmony-command-package/nvim-patch/releases/download/v0.12.7/nvim-0.12.7-openharmony-armv7a.tar.gz",
+      "sha256": "abada7acb06c6b8fefe95c4285e312130da01ca0e79b956d465dcd0abffd92a7",
+      "root": "nvim-0.12.7-openharmony-armv7a"
+    }
+  }
 }

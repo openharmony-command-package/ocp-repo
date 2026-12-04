@@ -20,9 +20,9 @@
   },
   "versions": {
     "0.12.7": {
-      "arm64-v8a": "477b9975e648b73b5d2f14cb4b4a5d0d2214c72f5702ecb11f4d92c7ca53c177",
-      "x86_64": "e46055e89583f08c9e2e1c9b307117f2dc6a996a85af2e8a00b3d69e6f84e497",
-      "armeabi-v7a": "17427463e9ecf64611afcd41e7f6ba1f6a5d1114699ba162abada684d050a384"
+      "arm64-v8a": "c9cc9b623a215f4bcf8c160d632bf0fd4087a73f415e13d61d7a1eeabef75878",
+      "x86_64": "336b1a6e75871db292ae1462f0bf8c3ce08b0e6b3cb3dc20a64f9d7e90f25845",
+      "armeabi-v7a": "3d4c7f68c1ee6ddc99f00812d48fbe902eb221d9d0d4c19faa545b8a762e424c"
     }
   }
 }
